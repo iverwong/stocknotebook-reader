@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12 月 16 日财经早报 | StockNotebook</title>
+<style>body{margin:0 auto;max-width:48ch;padding:1rem 1.25rem;color:#111;background:#fff;font:17px/1.75 system-ui,sans-serif}header{border-bottom:1px solid}h1{font-size:1.45rem;margin:.25em 0}h2{font-size:1.17rem}a{color:inherit;text-underline-offset:.18em}nav{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:1.1rem 0}button{font:inherit;border:1px solid;background:white;color:#111;padding:.35em .6em}button:disabled{opacity:.45}small,time{font-size:.85em}</style></head>
+<body><header><small>StockNotebook · 财经早报 · 公开版</small><h1>12 月 16 日财经早报</h1><time datetime="2026-12-16">2026 年 12 月 16 日</time></header>
+<nav aria-label="目录"><a href="#buyback" data-page="0">长鑫回购</a><a href="#ppi" data-page="1">美国 PPI</a><a href="#housing" data-page="2">二手房价</a></nav>
+<main>
+<section id="buyback"><h2>长鑫科技拟回购 25 至 50 亿元</h2><p>公司提出股份回购方案，拟用于注销的部分为 20 至 40 亿元。股份注销后，如果其他条件不变，同样的利润会由更少的股份分享。但方案金额不等于已经买入的金额。</p><p>接下来先看首次实际回购和累计买入金额，再看最终注销了多少股份。</p><p><a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80684062&amp;gather=1&amp;id=12764844">公司公告（转载）</a></p></section>
+<section id="ppi"><h2>美国 11 月生产者价格环比降 0.1%</h2><p>美国 11 月最终需求生产者价格较上月下降 0.1%，其中服务价格反而上涨 0.5%。总指数小幅下降，并不意味着商品和服务价格都在降。</p><p>这组数据反映生产者在销售环节收到的价格，不是居民结账时付出的价格。接下来要看服务价格的上升能否延续，以及居民消费价格是否有同样的变化。</p><p><a href="https://www.dol.gov/newsroom/economicdata/ppi_12152026.pdf#page=1">美国劳工统计局原表</a></p></section>
+<section id="housing"><h2>一线城市二手房：同比涨，环比仍跌</h2><p>11 月一线城市二手住宅销售价格较一年前上涨 0.5%，但较 10 月下降 0.2%。两个数字可以同时成立：一个跟去年同月比，一个跟上个月比。</p><p>要判断最近是不是止跌，我会看接下来几个月环比能否转正，并对照成交量，而不是只看同比转正。</p><p><a href="https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261215_1966078.html">国家统计局解读</a></p></section>
+</main><nav id="pager" hidden aria-label="翻页"><button type="button" id="prev">上一页</button><span aria-live="polite" id="count"></span><button type="button" id="next">下一页</button></nav>
+<script>
+(()=>{const pages=[...document.querySelectorAll('main section')],prev=document.querySelector('#prev'),next=document.querySelector('#next');let i=0;
+const show=(n,write=true)=>{i=Math.min(pages.length-1,Math.max(0,n));pages.forEach((e,k)=>e.hidden=k!==i);prev.disabled=i===0;next.disabled=i===pages.length-1;document.querySelector('#count').textContent=(i+1)+' / '+pages.length;if(write)history.replaceState(null,'','#'+pages[i].id);window.scrollTo(0,0);};
+const fromHash=()=>{const k=pages.findIndex(e=>'#'+e.id===location.hash);show(k<0?0:k,false);};
+document.querySelector('#pager').hidden=false;prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
+document.querySelectorAll('[data-page]').forEach(a=>a.onclick=e=>{e.preventDefault();show(Number(a.dataset.page));});
+window.addEventListener('hashchange',fromHash);window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();show(i+1);}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1);}});fromHash();})();
+</script></body></html>
