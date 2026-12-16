@@ -19,10 +19,10 @@ a:focus-visible,button:focus-visible {outline:2px dashed;outline-offset:-3px}
 .home {max-width:1080px;margin:auto;padding:0 clamp(16px,4vw,46px) 36px}
 #resume {min-height:44px;color:var(--tone);font-weight:600;border-bottom:1px solid var(--line);font-size:15px}
 .front {display:grid;grid-template-columns:1.8fr 1fr;gap:30px}
-#reports {border-left:1px solid var(--line);padding-left:26px;margin-top:24px}
+#focus {border-left:1px solid var(--line);padding-left:26px;margin-top:24px}
 .home h2 {font-size:21px;margin:23px 0 10px;line-height:1.55;border-bottom:2px solid;padding-bottom:6px}
-#reports h2,.front h2 {border:0;margin-bottom:0}
-#reports h2 {margin-top:0}
+#focus h2,.front h2 {border:0;margin-bottom:0}
+#focus h2 {margin-top:0}
 time {font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.05em}
 .entry {border-bottom:1px solid var(--line);min-height:46px;padding:8px 0;gap:.6em;line-height:1.5;font-weight:500}
 .entry:after {content:"›";font:23px/1 Georgia,serif;color:var(--tone);margin-right:4px}
@@ -31,10 +31,10 @@ time {font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;letter-sp
 .stories,#outline {counter-reset:item}
 .stories a:before,#outline a:before {counter-increment:item;content:counter(item,decimal-leading-zero);font:600 14px/1.5 Georgia,serif;color:var(--tone);min-width:23px;font-variant-numeric:tabular-nums}
 .stories span {flex:1}
-.stories a,#reports .entry,.studies a {font:700 18px/1.55 var(--serif)}
+.stories a,#focus .entry,.studies a {font:700 18px/1.55 var(--serif)}
 .stories a:first-child {font-size:clamp(20px,2.5vw,26px)}
-#reports .entry {border:0;align-items:baseline}
-#reports small {margin-top:5px}
+#focus .entry {border:0;align-items:baseline}
+#focus small {margin-top:5px}
 .groups,.studies {display:grid;grid-template-columns:repeat(4,1fr);column-gap:24px;row-gap:14px}
 .groups h3 {padding:6px 0 4px}
 .studies {grid-template-columns:repeat(3,1fr)}
@@ -60,10 +60,11 @@ time {font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;letter-sp
 #page h1 {font:700 1.75em/1.4 var(--serif);margin:.2em 0}
 #page header p {color:#33473c;font-size:.97em}
 #page h2 {font:700 1.23em/1.5 var(--serif);padding:.95em 0 .1em}
+#page h3 {font-size:1.04em;line-height:1.5;padding:.86em 0 0}
 #page h2:before {content:"";display:inline-block;height:.88em;border-left:4px solid var(--tone);margin-right:.45em;vertical-align:-.02em}
 #page p {padding-top:.52em}
 #page .entry {font-weight:600}
-#page a:not(.entry) {display:inline-flex;align-items:center;min-height:44px;font-size:.93em;text-decoration:underline;text-underline-offset:4px;color:var(--tone)}
+#page a:not(.entry) {display:flex;width:fit-content;max-width:100%;align-items:center;min-height:44px;font-size:.93em;text-decoration:underline;text-underline-offset:4px;color:var(--tone)}
 table {border-collapse:collapse;width:100%;font-size:.93em;line-height:1.5;font-variant-numeric:tabular-nums;margin:.75em 0 .2em}
 td,th {padding:.42em .35em;text-align:left;border-bottom:1px solid #93a39b}
 th {border-block:1.5px solid}
@@ -81,15 +82,15 @@ footer {display:grid;grid-template-columns:1fr 1.25fr 1fr;padding:7px 0;gap:4px;
   .groups {grid-template-columns:repeat(2,1fr)}
   .studies a {font-size:16px;text-wrap:balance}
   .front {gap:18px}
-  #reports {padding-left:16px}
+  #focus {padding-left:16px}
   .mast nav {gap:15px}
 }
 @media(max-width:680px) {
   .mast {flex-direction:column;align-items:start;padding-bottom:0;gap:5px}
   .mast nav {justify-content:space-between;width:100%}
   .front,.studies {display:block}
-  #reports {margin:18px 0 0;border:0;padding:0}
-  #reports h2,.home h2 {font-size:19px;margin:16px 0 2px;border-bottom:1px solid;padding-bottom:5px}
+  #focus {margin:18px 0 0;border:0;padding:0}
+  #focus h2,.home h2 {font-size:19px;margin:16px 0 2px;border-bottom:1px solid;padding-bottom:5px}
   .groups {gap:10px;font-size:15px}
   .groups h3 {font-size:13px}
   .studies a {border-bottom:1px solid var(--line)}
@@ -101,6 +102,8 @@ footer {display:grid;grid-template-columns:1fr 1.25fr 1fr;padding:7px 0;gap:4px;
   #page h1 {font-size:1.5em}
 }
 @media(max-width:390px) {
+  table {font-size:min(.93em, 16px);line-height:1.4}
+  td,th {padding:.35em .2em}
   .book {padding-inline:10px}
   .tools button {padding:0 7px}
   .groups {grid-template-columns:1fr}

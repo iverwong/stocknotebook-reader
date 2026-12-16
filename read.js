@@ -12,7 +12,7 @@
     }
     try {
       const last = JSON.parse(get('recent'));
-      if (/^[a-z0-9-]+$/.test(last.doc)) {
+      if ($('resume').dataset.docs.split(' ').includes(last.doc)) {
         const resume = $('resume');
         resume.href = 'reader.html?doc='+last.doc+'&resume=1';
         resume.textContent = '继续阅读　'+last.title+' · '+last.chapter+' ›';
@@ -26,8 +26,9 @@
   const id = params.get('doc') || '';
   const palm = /^topic-palm-oil-(primer|chain|market|forces|companies)$/.exec(id);
   if (palm) return location.replace('reader.html?doc=topic-palm-oil#palm-'+palm[1]);
-  if (['palm-malaysia','elnino-valuation'].includes(id))
-    return location.replace('reader.html?doc=elnino'+(id === 'palm-malaysia' ? '#棕榈油产区验证' : ''));
+  if (id === 'elnino-valuation') return location.replace('reader.html?doc=2026-12-10-palm-oil-stock-and-profit#valuation');
+  if (id === 'palm-malaysia')
+    return location.replace('reader.html?doc=elnino#棕榈油产区验证');
   const doc = $('doc-'+id);
   if (!doc) {
     for (const el of document.querySelectorAll('button')) el.hidden = true;
@@ -59,7 +60,7 @@
   current.textContent = meta.title;
   $('path').append(current);
   for (const h of headings) addLink(outline, chapterName(h), '#'+encodeURIComponent(h.dataset.anchor));
-  if (meta.shelf === 'briefings' || meta.shelf === 'reports') {
+  if (meta.shelf === 'briefings') {
     addLink(outline,'跨产业专题','./#studies');
     addLink(outline,'产业导读','./#industries');
   }
@@ -127,7 +128,9 @@
   function paginate(target, forceAnchor = false) {
     const anchor = chapters.includes(target.anchor) ? target.anchor : 'start';
     const start = headings[chapters.indexOf(anchor)];
-    const wanted = Number.isInteger(target.block) && blocks[target.block] ? target.block : blocks.indexOf(start);
+    const validBlock = Number.isInteger(target.block) && blocks[target.block] &&
+      blocks.slice(0,target.block+1).reverse().find(b=>b.dataset.anchor) === start;
+    const wanted = validBlock ? target.block : blocks.indexOf(start);
     const selected = forceAnchor || blocks[wanted] === start ? start : null;
     pages = [];
     page.replaceChildren();
@@ -150,9 +153,11 @@
     }
     for (const [i,b] of blocks.entries()) {
       if (b.dataset.anchor) chapter = b;
-      const together = b.tagName === 'H2' ? [b,blocks[i+1]] : [b];
+      const together = [b];
+      while (/^H[23]$/.test(together[together.length-1].tagName) && blocks[i+together.length])
+        together.push(blocks[i+together.length]);
       if (!i || b === selected || !fits(...together)) {
-        if (b.tagName !== 'P' || page.lastElementChild?.tagName !== 'H2') begin(i);
+        if (b.tagName !== 'P' || !/^H[23]$/.test(page.lastElementChild?.tagName)) begin(i);
       }
       if (b.tagName !== 'P' || fits(b)) {
         put(b,i);
